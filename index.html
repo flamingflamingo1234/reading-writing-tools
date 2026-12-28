@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read&amp;Write Reimagined</title>
+<meta name="description" content="A free Chrome extension that helps you read and write, with looks for kids, high school, and adults.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family:Lexend; font-weight:400; font-display:swap; src:url(lexend-400.woff2) format("woff2"); }
+@font-face { font-family:Lexend; font-weight:700; font-display:swap; src:url(lexend-700.woff2) format("woff2"); }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:#fff; color:#2b2440; font:17px/1.6 Lexend, system-ui, sans-serif; overflow-x:clip; }
+.band { padding:clamp(36px,6vw,76px) max(5vw,18px); }
+.in { max-width:1120px; margin:auto; }
+h1, h2, h3 { line-height:1.12; margin:0; }
+h1 { font-size:clamp(34px,5.4vw,52px); }
+h2 { font-size:clamp(26px,3.6vw,36px); }
+p { max-width:62ch; }
+a { color:#51436f; }
+:focus-visible { outline:3px solid #1457b8; outline-offset:3px; }
+.top { background:#dccfff; }
+.top p { font-size:19px; margin:18px 0 26px; }
+.get { display:inline-block; padding:18px 30px; border-radius:16px; background:#3d2f63; color:#fff; font-weight:700; font-size:20px; text-decoration:none; }
+.get:hover { background:#2b2147; }
+.top small { display:block; margin-top:14px; font-size:15px; }
+.looks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,3vw,36px); align-items:start; margin-top:44px; }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; border-radius:20px; box-shadow:0 14px 34px rgba(43,33,71,.28); }
+figure:first-child img { border-radius:32px; }
+figcaption { margin-top:14px; font-weight:700; text-align:center; }
+.tools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px clamp(24px,4vw,56px); margin-top:28px; }
+.tools h3 { font-size:20px; } .tools p { margin:8px 0 0; }
+.how { background:#ffd52e; color:#16325c; }
+ol { margin:28px 0 0; padding:0; list-style:none; counter-reset:n; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px clamp(24px,4vw,56px); }
+.how li { counter-increment:n; position:relative; padding-left:60px; }
+.how li::before { content:counter(n); position:absolute; left:0; top:0; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:#1457b8; color:#fff; font-weight:700; font-size:20px; }
+.how li strong { display:block; font-size:19px; }
+code { padding:2px 7px; border-radius:7px; background:#fff; font:15px/1.5 ui-monospace, Menlo, monospace; overflow-wrap:anywhere; }
+button { min-height:44px; margin-top:8px; padding:0 16px; border:0; border-radius:10px; background:#1457b8; color:#fff; font:700 16px Lexend, system-ui, sans-serif; cursor:pointer; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px clamp(28px,5vw,72px); }
+.two p { margin:12px 0 0; }
+.foot { background:#14284b; color:#fff; } .foot p { margin:0; font-size:15px; }
+@media (max-width:760px) {
+  .tools, ol, .two { grid-template-columns:minmax(0,1fr); }
+  .looks { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:72%; overflow-x:auto; padding-bottom:36px; scroll-snap-type:x mandatory; }
+  figure { scroll-snap-align:start; }
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1>Read&amp;Write Reimagined</h1>
+  <p>A free Chrome extension that helps you read and write on almost any web page. Hear the page, see what words mean, and fix your spelling.</p>
+  <a class="get" href="read-write-reimagined.zip" download>Download for Chrome</a>
+  <small>Version 1.8.0. For Chrome on a computer. No account needed.</small>
+  <div class="looks" tabindex="0" role="group" aria-label="Three looks">
+    <figure><img src="kids.png" alt="Kids look: a blue and yellow menu with big buttons such as Listen and Pictures"><figcaption>Kids</figcaption></figure>
+    <figure><img src="teen.png" alt="High school look: a light lavender menu listing the reading tools"><figcaption>High school</figcaption></figure>
+    <figure><img src="adult.png" alt="Adult look: a navy and white menu listing the reading tools"><figcaption>Adult</figcaption></figure>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>What it does</h2>
+  <div class="tools">
+    <div><h3>Read</h3><p>Listen to a page, read it back, sound out hard words, and save your place.</p></div>
+    <div><h3>Understand</h3><p>Look up a word, see a picture of it, and practice it with flashcards.</p></div>
+    <div><h3>See</h3><p>Focus on one line, tint the page, or change the font and spacing.</p></div>
+    <div><h3>Write</h3><p>Check spelling and grammar, talk to type, and take notes.</p></div>
+    <div><h3>For grown-ups</h3><p>Pick a reading level, turn tools on or off, and see progress.</p></div>
+    <div><h3>No AI</h3><p>The spell checker finds mistakes. It never writes for you.</p></div>
+  </div>
+</div></section>
+
+<section class="band how" id="install"><div class="in">
+  <h2>How to put it on your computer</h2>
+  <ol>
+    <li><strong>Download it</strong>Use the button at the top of this page.</li>
+    <li><strong>Open the zip file</strong>On a Mac, double-click it. On Windows, right-click it and choose Extract All. Keep the folder somewhere safe, like Documents.</li>
+    <li><strong>Go to your extensions page</strong>Paste this into Chrome’s address bar: <code id="addr">chrome://extensions</code><br><button type="button" id="copy">Copy</button></li>
+    <li><strong>Turn on Developer mode</strong>The switch is in the top right corner.</li>
+    <li><strong>Click Load unpacked</strong>Choose the folder named <code>read-write-extension</code>.</li>
+    <li><strong>Pin it and try it</strong>Click the puzzle piece in Chrome, then the pin. Refresh a web page and click the new icon.</li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div><h2>Getting a new version</h2><p>Don’t remove the old one, or you will lose your notes and saved words. Put the new files in the same folder and replace the old ones. Then go to <code style="background:#eee8fb">chrome://extensions</code> and click the reload arrow.</p></div>
+  <div><h2>What Chrome may ask</h2><p>Chrome may warn that it can read web pages and use the “debugger.” It needs to see a page to read it to you, and it uses the debugger to type into Google Docs. Only say yes if you trust this project.</p></div>
+  <div><h2>Your privacy</h2><p>Notes, saved words, and progress stay on your computer. A word you look up goes to an online dictionary or Wikipedia. If you use the microphone, Chrome may process your voice online. Some reading voices are online too.</p></div>
+  <div><h2>Still being tested</h2><p>This is a student project, so you may find bugs. If it doesn’t open, refresh the page and try again. It can’t run on Chrome’s own pages, such as settings. A school computer may block it.</p></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in"><p>A student project. Not connected to Texthelp or its Read&amp;Write product.</p></div></footer>
+<script>
+document.getElementById("copy").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  try { await navigator.clipboard.writeText("chrome://extensions"); button.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(document.getElementById("addr")); button.textContent = "Selected. Now copy it"; }
+});
+</script>
+</body>
+</html>
