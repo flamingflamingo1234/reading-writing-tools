@@ -24,6 +24,9 @@ a { color:#51436f; }
 .get { display:inline-block; padding:18px 30px; border-radius:16px; background:#3d2f63; color:#fff; font-weight:700; font-size:20px; text-decoration:none; }
 .get:hover { background:#2b2147; }
 .top small { display:block; margin-top:14px; font-size:15px; }
+.pick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.pick > div { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(20px,3vw,30px); border-radius:22px; background:#fff; }
+.pick h2 { font-size:24px; } .pick p { flex:1; margin:10px 0 20px; font-size:17px; }
 .looks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,3vw,36px); align-items:start; margin-top:44px; }
 figure { margin:0; }
 figure img { display:block; width:100%; height:auto; border-radius:20px; box-shadow:0 14px 34px rgba(43,33,71,.28); }
@@ -42,7 +45,7 @@ button { min-height:44px; margin-top:8px; padding:0 16px; border:0; border-radiu
 .two p { margin:12px 0 0; }
 .foot { background:#14284b; color:#fff; } .foot p { margin:0; font-size:15px; }
 @media (max-width:760px) {
-  .tools, ol, .two { grid-template-columns:minmax(0,1fr); }
+  .pick, .tools, ol, .two { grid-template-columns:minmax(0,1fr); }
   .looks { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:72%; overflow-x:auto; padding-bottom:36px; scroll-snap-type:x mandatory; }
   figure { scroll-snap-align:start; }
 }
@@ -52,8 +55,11 @@ button { min-height:44px; margin-top:8px; padding:0 16px; border:0; border-radiu
 <header class="band top"><div class="in">
   <h1>Read&amp;Write Reimagined</h1>
   <p>A free Chrome extension that helps you read and write on almost any web page. Hear the page, see what words mean, and fix your spelling.</p>
-  <a class="get" href="read-write-reimagined.zip" download>Download for Chrome</a>
-  <small>Version 1.8.0. For Chrome on a computer. No account needed.</small>
+  <div class="pick">
+    <div><h2>For me, a parent, or a teacher</h2><p>All the tools, and you choose how it looks. You can also make a setup code for a student.</p><a class="get" href="read-write-reimagined.zip" download>Get the full version</a></div>
+    <div><h2>For a student</h2><p>Opens with the look and tools their teacher or parent picked. It needs a setup code from the full version.</p><a class="get" href="read-write-student.zip" download>Get the student version</a></div>
+  </div>
+  <small>Version 1.10.0. For Chrome on a computer. No account needed.</small>
   <div class="looks" tabindex="0" role="group" aria-label="Three looks">
     <figure><img src="kids.png" alt="Kids look: a blue and yellow menu with big buttons such as Listen and Pictures"><figcaption>Kids</figcaption></figure>
     <figure><img src="teen.png" alt="High school look: a light lavender menu listing the reading tools"><figcaption>High school</figcaption></figure>
@@ -65,31 +71,31 @@ button { min-height:44px; margin-top:8px; padding:0 16px; border:0; border-radiu
 <section class="band"><div class="in">
   <h2>What it does</h2>
   <div class="tools">
-    <div><h3>Read</h3><p>Listen to a page, read it back, sound out hard words, and save your place.</p></div>
-    <div><h3>Understand</h3><p>Look up a word, see a picture of it, and practice it with flashcards.</p></div>
+    <div><h3>Read</h3><p>Listen to a page, read it back, sound out hard words, read the words in a picture, and save your place.</p></div>
+    <div><h3>Understand</h3><p>Look up a word, see a picture of it, translate it, and practice it with flashcards.</p></div>
     <div><h3>See</h3><p>Focus on one line, tint the page, or change the font and spacing.</p></div>
-    <div><h3>Write</h3><p>Check spelling and grammar, talk to type, and take notes.</p></div>
+    <div><h3>Write</h3><p>Check spelling and grammar, talk to type, and take notes. A little mic can sit next to text boxes.</p></div>
     <div><h3>For grown-ups</h3><p>Pick a reading level, turn tools on or off, and see progress.</p></div>
-    <div><h3>No AI</h3><p>The spell checker finds mistakes. It never writes for you.</p></div>
+    <div><h3>AI never writes for you</h3><p>There is no chatbot. Screenshot Reader and sentence translating use AI on your own computer. A grown-up has to turn on sentence translating.</p></div>
   </div>
 </div></section>
 
 <section class="band how" id="install"><div class="in">
   <h2>How to put it on your computer</h2>
   <ol>
-    <li><strong>Download it</strong>Use the button at the top of this page.</li>
+    <li><strong>Download it</strong>Pick the full version or the student version at the top of this page.</li>
     <li><strong>Open the zip file</strong>On a Mac, double-click it. On Windows, right-click it and choose Extract All. Keep the folder somewhere safe, like Documents.</li>
     <li><strong>Go to your extensions page</strong>Paste this into Chrome’s address bar: <code id="addr">chrome://extensions</code><br><button type="button" id="copy">Copy</button></li>
     <li><strong>Turn on Developer mode</strong>The switch is in the top right corner.</li>
-    <li><strong>Click Load unpacked</strong>Choose the folder named <code>read-write-extension</code>.</li>
-    <li><strong>Pin it and try it</strong>Click the puzzle piece in Chrome, then the pin. Refresh a web page and click the new icon.</li>
+    <li><strong>Click Load unpacked</strong>Choose the folder named <code>read-write-extension</code>, or <code>read-write-student</code> for the student version.</li>
+    <li><strong>Pin it and try it</strong>Click the puzzle piece in Chrome, then the pin. Refresh a web page and click the new icon. The student version asks for its code the first time.</li>
   </ol>
 </div></section>
 
 <section class="band"><div class="in two">
   <div><h2>Getting a new version</h2><p>Don’t remove the old one, or you will lose your notes and saved words. Put the new files in the same folder and replace the old ones. Then go to <code style="background:#eee8fb">chrome://extensions</code> and click the reload arrow.</p></div>
-  <div><h2>What Chrome may ask</h2><p>Chrome may warn that it can read web pages and use the “debugger.” It needs to see a page to read it to you, and it uses the debugger to type into Google Docs. Only say yes if you trust this project.</p></div>
-  <div><h2>Your privacy</h2><p>Notes, saved words, and progress stay on your computer. A word you look up goes to an online dictionary or Wikipedia. If you use the microphone, Chrome may process your voice online. Some reading voices are online too.</p></div>
+  <div><h2>What Chrome may ask</h2><p>Chrome may warn that it can read web pages and use the “debugger.” It needs to see a page to read it to you, and it uses the debugger to type into Google Docs. It asks for every website only if you turn on the mic button there. Only say yes if you trust this project.</p></div>
+  <div><h2>Your privacy</h2><p>Notes, saved words, and progress stay on your computer. A setup code holds only the look and tool choices, never a name. A word you look up or translate goes to an online dictionary or Wikipedia. Screenshots are read on your computer and never saved or sent. If you use the microphone, Chrome may process your voice online. Some reading voices are online too.</p></div>
   <div><h2>Still being tested</h2><p>This is a student project, so you may find bugs. If it doesn’t open, refresh the page and try again. It can’t run on Chrome’s own pages, such as settings. A school computer may block it.</p></div>
 </div></section>
 </main>
